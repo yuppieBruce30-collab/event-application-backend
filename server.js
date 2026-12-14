@@ -43,6 +43,27 @@ app.get("/api/events", (req, res) => {
 });
 
 /**************************************************************
+ * GET /api/events/:id – get one event
+ *
+ * The id in the address (for example /api/events/2) tells us
+ * which event the frontend wants. If we find it, we send it
+ * back. If there is no event with this id, we answer 404, which
+ * means: not found.
+ **************************************************************/
+app.get("/api/events/:id", (req, res) => {
+  const { id } = req.params;
+
+  const event = db.prepare("SELECT * FROM events WHERE id = ?").get(id);
+
+  if (!event) {
+    res.status(404).json({ error: "Event not found" });
+    return;
+  }
+
+  res.status(200).json(toEvent(event));
+});
+
+/**************************************************************
  * POST /api/events – create an event
  *
  * The frontend calls this when someone fills in the
