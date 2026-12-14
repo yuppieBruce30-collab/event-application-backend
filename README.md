@@ -26,7 +26,7 @@ When you save a change in a `.js` file, the server restarts by itself.
 
 | File              | What it contains                                   |
 |-------------------|----------------------------------------------------|
-| `server.js`       | **Start here.** The 3 endpoints, written with Express |
+| `server.js`       | **Start here.** The 4 endpoints, written with Express |
 | `db/seed.sql`     | The first events in the database                   |
 | `db/db.js`        | Opens the database and creates the tables          |
 | `docs/swagger.js` | Makes the API docs on the main page               |
@@ -42,7 +42,7 @@ After changing `db/seed.sql`: stop the server with **Ctrl + C**, run `npm run re
 ## The contract
 
 This is the contract between the frontend (`app.js`) and the backend.
-The backend must implement these 3 endpoints.
+The backend must implement these 4 endpoints.
 
 - **Base URL:** `http://localhost:3000/api`
 - All requests and responses use **JSON**.
@@ -125,10 +125,36 @@ Example: `DELETE /api/events/1`
 
 ---
 
+## 4. Get one event
+
+```
+GET /api/events/:id
+```
+
+Example: `GET /api/events/1`
+
+**Response** `200 OK` – the event
+
+```json
+{
+  "id": "1",
+  "name": "JavaScript Workshop",
+  "description": "Learn the basics of fetch()",
+  "dateTime": "2026-12-24T18:00"
+}
+```
+
+**Errors**
+
+- `404 Not Found` – no event with this id
+
+---
+
 ## Summary
 
 | Method | URL                                | What it does             |
 |--------|------------------------------------|--------------------------|
 | GET    | `/api/events`                      | List all events          |
+| GET    | `/api/events/:id`                  | Get one event            |
 | POST   | `/api/events`                      | Create an event          |
 | DELETE | `/api/events/:id`                  | Delete an event          |
